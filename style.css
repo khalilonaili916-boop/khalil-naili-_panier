@@ -62,3 +62,32 @@ main {
 @media (max-width: 700px) {
   main { grid-template-columns: 1fr; }
 }
+.card {
+  background: white;
+  padding: 16px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: fadeIn 0.4s ease;
+  transition: transform 0.2s;
+}
+
+.card:hover { transform: translateY(-4px); }
+
+button {
+  background: #2d3e50;
+  color: white;
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover { background: #3e5873; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
