@@ -9,7 +9,7 @@ const products = [
 ];
 
 // 2. Le panier (tableau)
-let cart = [];
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
 // 3. Éléments du DOM
 const productsEl = document.getElementById("products");
@@ -18,9 +18,29 @@ const totalEl = document.getElementById("total");
 const countEl = document.getElementById("cart-count");
 
 // 4. Afficher les produits
+const searchEl = document.getElementById("search");
+const categoryEl = document.getElementById("category");
+
+function fillCategories() {
+  const cats = [...new Set(products.map(p => p.categorie))];
+  cats.forEach(c => {
+    const opt = document.createElement("option");
+    opt.value = c;
+    opt.textContent = c;
+    categoryEl.appendChild(opt);
+  });
+}
+
 function renderProducts() {
+  const text = searchEl.value.toLowerCase();
+  const cat = categoryEl.value;
+  const filtered = products.filter(p =>
+    p.nom.toLowerCase().includes(text) &&
+    (cat === "all" || p.categorie === cat)
+  );
+
   productsEl.innerHTML = "";
-  products.forEach(p => {
+  filtered.forEach(p => {
     const card = document.createElement("div");
     card.className = "card";
     card.innerHTML = `
@@ -66,7 +86,11 @@ function renderCart() {
   const total = cart.reduce((sum, i) => sum + i.prix * i.qte, 0);
   totalEl.textContent = total;
   countEl.textContent = cart.reduce((sum, i) => sum + i.qte, 0);
+  localStorage.setItem("cart", JSON.stringify(cart));
 }
 
+fillCategories();
 renderProducts();
+searchEl.addEventListener("input", renderProducts);
+categoryEl.addEventListener("change", renderProducts);
 renderCart();
